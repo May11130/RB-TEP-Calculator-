@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RB TEP Calculator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #dee6f3;
+  margin: 0;
+  padding: 20px;
+  color: #230871;
+}
+
+.container {
+  
+  width: 90%;
+  max-width: 420px;
+  margin:10px auto;
+  background: rgba(255, 255, 255, 0.816);
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 9px 25px rgba(0,0,0,0.08);
+  overflow: hidden;
+  border: 2px solid #230871;
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.section {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.row {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.row label {
+  font-size: 14px;
+  width: 170px;
+}
+
+.row input {
+  width: 70px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #230871;
+  color: white;
+  text-align: left;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #230871;
+  color: white;
+}
+
+small {
+  font-size: 11px;
+  color: gray;
+  font-weight: normal;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(to right, #1caaa0, #159a92);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.result {                      /* مربع النتيجه */
+  margin-top: 15px;
+  background: #eef1ff;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.result h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.result span {
+  font-size: 25px;
+  font-weight: bold;
+}
+.container::before {
+  content: "";
+  position: absolute;
+
+  top: -9%;
+  left: 2%;
+
+  width: 65%;
+  max-width: 270px;   
+  aspect-ratio: 1 / 1;
+
+  background: url("riyad-bank-logo.webp") no-repeat center;
+  background-size: contain;
+
+  opacity: 1;
+}
+
+.fixed-logo {
+  position: fixed;     /* يثبت في الشاشة */
+  bottom: 20px;        /* من تحت */
+  right: 20px;         /* من اليمين*/
+
+  width: 140px;
+  height: 115px;
+
+  background: url("386572.webp") no-repeat center;
+  background-size: contain;
+
+  opacity: 0.10
+
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="fixed-logo"></div>
+<div class="container">
+
+<h2>RB TEP Calculator</h2>
+<div class="subtitle">Fill in the details below to calculate TEP.</div>
+
+
+<div class="section">Test Cases </div>
+
+<div class="row">
+  <label>Simple Test Cases <small>(0.5)</small></label>
+  <input id="simple" type="number" min="0" value="0">
+</div>
+
+<div class="row">
+  <label>Medium Test Cases   <small>(1)</small></label>
+  <input id="medium" type="number" min="0" value="0">
+</div>
+
+<div class="row">
+  <label>Complex Test Cases <small>(2)</small></label>
+  <input id="complex" type="number" min="0" value="0">
+</div>
+
+<div class="section">Testing Cycles <small>(Arabic / English / iOS / Android)</small></div>
+<select id="cycles">
+  <option value="1">1</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+</select>
+
+<div class="section">
+  Regression Impact <small>(Used by automation team)</small>
+</div>
+
+<select id="impact">
+  <option value="0">None</option>
+  <option value="7">Small</option>
+  <option value="15">Medium</option>
+  <option value="25">Large</option>
+</select>
+
+<button onclick="calc()">Calculate TEP</button>
+
+<div class="result">
+  <h3>TEP Result</h3>
+  <span id="result">0</span>
+</div>
+
+
+<div style="text-align:center; margin-top:30px; color:#888; font-size:12px;">
+  — Developed by Mayan Aljohani —
+</div>
+
+<script>
+function calc() {
+  let s = Number(document.getElementById("simple").value) || 0;
+  let m = Number(document.getElementById("medium").value) || 0;
+  let c = Number(document.getElementById("complex").value) || 0;
+  let cycles = Number(document.getElementById("cycles").value);
+  let impact = Number(document.getElementById("impact").value);
+
+  //  total test cases
+  let totalCases = s + m + c;
+
+  //  design (0.5 لكل test case)
+  let design = totalCases * 0.5;
+
+  //  execution مع cycles
+  let execution = ((s*0.5) + (m*1) + (c*2)) * cycles;
+
+  //  retest 25%
+  let retest = execution * 0.25;
+
+  //  total بدون design
+  let total = execution + retest + impact;
+
+  //نطبع كل شي 
+  document.getElementById("result").innerHTML =
+  "<small>Execution = " + execution + "</small><br>" +
+  "<small>Retest (25%) = " + retest + "</small><br>" +
+  "<small>Regression = " + impact + "</small><br>" +
+  "<small>------------------------</small><br>" +
+  "<small>Total (without design) = " + total + "</small><br>" +
+  "<small>Design (separate) = " + design + "</small>";
+
+}
+</script>
+
+</body>
+</html>
